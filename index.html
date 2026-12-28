@@ -1,0 +1,406 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* App container: mobile-first centered layout */
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Base screen styling */
+    .screen {
+      display: none;
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: screenFadeIn 0.45s ease forwards;
+    }
+
+    @keyframes screenFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ==================== PAGE 1 ==================== */
+    #screen1 {
+      background-color: #ffffff;
+      background-image: url('https://i.ibb.co/dw0ghVNM/Untitled44-20261227211952.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      justify-content: space-between;
+      padding: 0 20px 48px;
+    }
+
+    .top-decor {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      pointer-events: none;
+    }
+
+    .chandelier {
+      width: 215px;
+      height: auto;
+      display: block;
+      transform-origin: top center;
+      animation: gentleSwing 4.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleSwing {
+      0% {
+        transform: rotate(-4deg);
+      }
+      50% {
+        transform: rotate(4deg);
+      }
+      100% {
+        transform: rotate(-4deg);
+      }
+    }
+
+    .bottom-action {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    /* Retro pastel pink 3D sticker button */
+    .wanna-btn {
+      background-color: #ffd1e6;
+      border: 3px solid #f7a8cc;
+      border-radius: 6px;
+      box-shadow:
+        5px 5px 0px #f29bc4,
+        0 8px 18px rgba(242, 155, 196, 0.3);
+      padding: 12px 30px;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-shadow: 2px 2px 0px #b85d7c;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .wanna-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow:
+        6px 6px 0px #f29bc4,
+        0 10px 22px rgba(242, 155, 196, 0.38);
+    }
+
+    .wanna-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #f29bc4;
+    }
+
+    /* ==================== PAGE 2 ==================== */
+    #screen2 {
+      background-color: #ffffff;
+      background-image: url('https://i.ibb.co/zVCDczwg/a450520bacd545699b3fa372b615164c.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+
+    .envelope-trigger {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-trigger:hover {
+      transform: scale(1.04);
+    }
+
+    .envelope-trigger:active {
+      transform: scale(0.96);
+    }
+
+    .closed-envelope-img {
+      width: 280px;
+      max-width: 85%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.15));
+    }
+
+    .tap-label {
+      color: #111111;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-transform: lowercase;
+    }
+
+    /* ==================== MODAL OVERLAY ==================== */
+    .letter-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(2px);
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .letter-modal.active {
+      display: flex;
+      animation: modalFadeIn 0.28s ease forwards;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .letter-modal-content {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 92%;
+      max-height: 85vh;
+      animation: letterScaleIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.88) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .opened-letter-img {
+      max-width: 92vw;
+      max-height: 85vh;
+      width: auto;
+      height: auto;
+      display: block;
+      object-fit: contain;
+      border-radius: 6px;
+      filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.28));
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: -14px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: #111111;
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background-color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    .modal-close-btn:active {
+      transform: scale(0.92);
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <!-- PAGE 1 -->
+    <section id="screen1" class="screen active" aria-label="Birthday Cover">
+      <div class="top-decor">
+        <img
+          class="chandelier"
+          src="https://i.ibb.co/XfzHhv0W/Untitled45-20261227211351.png"
+          alt="Chandelier"
+        />
+      </div>
+
+      <div class="bottom-action">
+        <button type="button" class="wanna-btn" onclick="showPage2()">
+          WANNA SEE?!
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="screen2" class="screen" aria-label="Birthday Letter">
+      <div
+        class="envelope-trigger"
+        role="button"
+        tabindex="0"
+        aria-label="tap to open"
+        onclick="openLetterModal()"
+        onkeydown="handleEnvelopeKeydown(event)"
+      >
+        <img
+          class="closed-envelope-img"
+          src="https://i.ibb.co/YBb7frF0/Untitled46-20261227233110.png"
+          alt="Closed Envelope"
+        />
+        <span class="tap-label">tap to open</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL OVERLAY: OPENED LETTER -->
+  <div
+    id="letterModal"
+    class="letter-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Opened Letter"
+    onclick="handleModalBackdropClick(event)"
+  >
+    <div class="letter-modal-content">
+      <button
+        type="button"
+        class="modal-close-btn"
+        aria-label="Close letter"
+        onclick="closeLetterModal()"
+      >
+        &times;
+      </button>
+      <img
+        class="opened-letter-img"
+        src="https://i.ibb.co/rKJx4stD/Untitled46-20261227232816.png"
+        alt="Opened Letter"
+      />
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Transitions smoothly from Page 1 to Page 2.
+     */
+    function showPage2() {
+      const screen1 = document.getElementById('screen1');
+      const screen2 = document.getElementById('screen2');
+      if (screen1 && screen2) {
+        screen1.classList.remove('active');
+        screen2.classList.add('active');
+      }
+    }
+
+    /**
+     * Opens the translucent modal overlay containing the opened letter image.
+     */
+    function openLetterModal() {
+      const modal = document.getElementById('letterModal');
+      if (modal) {
+        modal.classList.add('active');
+      }
+    }
+
+    /**
+     * Closes the opened letter modal overlay and returns to Page 2.
+     */
+    function closeLetterModal() {
+      const modal = document.getElementById('letterModal');
+      if (modal) {
+        modal.classList.remove('active');
+      }
+    }
+
+    /**
+     * Closes the modal when clicking or tapping on the translucent backdrop outside the letter.
+     * @param {MouseEvent} event
+     */
+    function handleModalBackdropClick(event) {
+      if (event.target && event.target.id === 'letterModal') {
+        closeLetterModal();
+      }
+    }
+
+    /**
+     * Allows keyboard activation (Enter or Space) on the envelope trigger.
+     * @param {KeyboardEvent} event
+     */
+    function handleEnvelopeKeydown(event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openLetterModal();
+      }
+    }
+  </script>
+</body>
+</html>
+```
